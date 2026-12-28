@@ -469,7 +469,7 @@ class ScooterBleService(private val context: Context) : ClusterTransport {
                         // link sits "connected" with no write characteristic
                         // forever. This was invisible on the Ntorq and showed up
                         // on the first peripheral that took the MTU seriously.
-                        if (g.requestMtu(Gatt.REQUESTED_MTU)) {
+                        if (g.device.name?.startsWith("TVSLE") != true && g.requestMtu(Gatt.REQUESTED_MTU)) {
                             mainHandler.postDelayed(discoveryFallback, DISCOVERY_FALLBACK_MS)
                         } else {
                             startDiscovery(g)
